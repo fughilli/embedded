@@ -24,7 +24,7 @@ in its linker memory map and pyOCD target — the demo builds for the **STM32G0B
 | `.claude-container-overlay/Dockerfile` | Installs Nix + Bazelisk (needs container relaunch) |
 | `flake.nix`, `nix/` | Nix-provided toolchains + arduino-pico source; BUILD files exposing them |
 | `MODULE.bazel` | bzlmod: rule sets, Nix repos, Rust triples, toolchain registration |
-| `platforms/` | `board` constraint + `platform()` targets (rp2350, esp32c6, esp32, stm32g0) |
+| `platforms/` | `board` constraint + `platform()` targets (rp2350, esp32c6, esp32, stm32g0, attiny1616, …) |
 | `toolchains/cc/` | Reusable GCC-cross `cc_toolchain_config` + per-board `cc_toolchain` |
 | `libs/board/stm32g0/` | Bare-metal STM32G0 family support: startup (vectors + reset), linker-script template + per-part generator (`stm32g0.bzl`), GPIO LED |
 | `apps/blink_stm32g0b1/` | Freestanding STM32G0B1 blink (no Arduino; `main()` entry) |

@@ -64,6 +64,11 @@ constraint_value(
     constraint_setting = ":board",
 )
 
+constraint_value(
+    name = "attiny1616_board",
+    constraint_setting = ":board",
+)
+
 # RP2350 in Arm Cortex-M33 mode. cpu:armv8-m is exactly the Cortex-M33 profile
 # and is what rules_rust maps thumbv8m.main-none-eabihf to, so this single set
 # resolves BOTH the cc_toolchain and the Rust toolchain.
@@ -235,4 +240,16 @@ config_setting(
 config_setting(
     name = "is_sim",
     constraint_values = [":sim_unicorn"],
+)
+
+# ATtiny1616 (Microchip tinyAVR 1-series: AVRxt core, 16 KB flash, 2 KB SRAM, 256 B
+# EEPROM; programmed over UPDI). Bare metal on avr-libc with the Nix avr-gcc. @platforms
+# has no AVR cpu value, so os:none + the board constraint select the toolchain. No Rust
+# triple.
+platform(
+    name = "attiny1616",
+    constraint_values = [
+        "@platforms//os:none",
+        ":attiny1616_board",
+    ],
 )

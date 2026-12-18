@@ -219,9 +219,20 @@ nix_pkg.file(
     build_file = "//nix:arduino_esp32.BUILD",
 )
 
+# AVR GCC + binutils + avr-libc (tinyAVR, e.g. the ATtiny1616), with a gcc wrapper that
+# finds avr-libc's per-core multilib directory. See nix/avr_gcc.nix.
+nix_pkg.file(
+    name = "avr_gcc",
+    file = "//nix:avr_gcc.nix",
+    attr = "avr-gcc",
+    repo = "@nixpkgs",
+    build_file = "//nix:avr_gcc.BUILD",
+)
+
 use_repo(
     nix_pkg,
     "arm_gcc",
+    "avr_gcc",
     "picotool",
     "arduino_pico",
     "cbindgen",
@@ -361,4 +372,6 @@ register_toolchains(
     "//toolchains/cc/gd32e230:cc_toolchain",
     # Unicorn simulation target (Cortex-M33 / ARMv8-M) — bare-metal, reuses @arm_gcc.
     "//toolchains/cc/sim_armv8m:cc_toolchain",
+    # ATtiny1616 (tinyAVR 1-series): bare metal on avr-libc, Nix avr-gcc (@avr_gcc).
+    "//toolchains/cc/attiny1616:cc_toolchain",
 )
