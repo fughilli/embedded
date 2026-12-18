@@ -1,0 +1,18 @@
+# Bare-metal blink for the ATtiny1616 (tinyAVR 1-series). One attiny1616-only cc_binary;
+# firmware_binary retargets it to the attiny1616 board and packages the raw flash .bin
+# (what a UPDI programmer writes: pymcuprog / avrdude -c serialupdi).
+#   bazel build -c opt //apps/blink_attiny1616:attiny1616
+#   pymcuprog -t uart -u /dev/ttyUSB0 -d attiny1616 write -f bazel-bin/apps/blink_attiny1616/attiny1616.bin --erase --verify
+load("//rules:firmware.bzl", "firmware_binary")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_binary(
+    name = "blink",
+    srcs = ["blink.c"],
+    copts = ["-Os"],
+    # Only built via firmware_binary's transition; skipped off the attiny1616 platform.
+    target_compatible_with = ["//platforms:attiny1616_board"],
+)
+
+firmware_binary(name = "attiny1616", binary = ":blink", board = "attiny1616")  # -> attiny1616.bin

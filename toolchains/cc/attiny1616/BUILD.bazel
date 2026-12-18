@@ -1,0 +1,54 @@
+# ATtiny1616 (tinyAVR 1-series, AVRxt core, 16 KB flash / 2 KB SRAM) cc_toolchain: our
+# config rule + the Nix avr-gcc (@avr_gcc), gated to //platforms:attiny1616. Bare metal on
+# avr-libc: its crt and vector table, no Arduino core. The toolchain adds no -O (like the
+# others): targets pick theirs, normally -Os.
+load("//toolchains/cc:cc_toolchain_config.bzl", "cc_toolchain_config")
+
+package(default_visibility = ["//visibility:public"])
+
+_MCU = ["-mmcu=attiny1616"]
+
+cc_toolchain_config(
+    name = "config",
+    toolchain_identifier = "attiny1616-avr-gcc",
+    target_cpu = "avrxmega3",
+    target_system_name = "avr",
+    gcc = "@avr_gcc//:gcc",
+    gpp = "@avr_gcc//:g++",
+    ar = "@avr_gcc//:ar",
+    strip = "@avr_gcc//:strip",
+    compile_flags = _MCU + [
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-exceptions",
+        "-no-canonical-prefixes",
+    ],
+    # The link goes through avr-g++ (the shared config links with gpp); C-only programs
+    # pull nothing from libstdc++ (avr-gcc ships none).
+    link_flags = _MCU + [
+        "-Wl,--gc-sections",
+    ],
+)
+
+cc_toolchain(
+    name = "attiny1616_cc",
+    all_files = "@avr_gcc//:all",
+    ar_files = "@avr_gcc//:all",
+    compiler_files = "@avr_gcc//:all",
+    dwp_files = "@avr_gcc//:all",
+    linker_files = "@avr_gcc//:all",
+    objcopy_files = "@avr_gcc//:all",
+    strip_files = "@avr_gcc//:all",
+    toolchain_config = ":config",
+)
+
+# Registered in MODULE.bazel; resolves when the target platform is attiny1616.
+toolchain(
+    name = "cc_toolchain",
+    target_compatible_with = [
+        "@platforms//os:none",
+        "//platforms:attiny1616_board",
+    ],
+    toolchain = ":attiny1616_cc",
+    toolchain_type = "@bazel_tools//tools/cpp:toolchain_type",
+)

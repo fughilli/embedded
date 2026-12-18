@@ -85,6 +85,7 @@ _BOARD_PLATFORM = {
     "stm32g0": Label("//platforms:stm32g0"),
     "stm32h7": Label("//platforms:stm32h7"),
     "gd32e230": Label("//platforms:gd32e230"),
+    "attiny1616": Label("//platforms:attiny1616"),
 }
 
 def _board_transition_impl(settings, attr):
@@ -133,6 +134,18 @@ def _firmware_binary_impl(ctx):
         args.add("-O", "binary")
         args.add(elf)
         args.add(out)
+    elif board == "attiny1616":
+        # tinyAVR: the raw flash image from address 0 (what a UPDI programmer writes:
+        # pymcuprog, avrdude -c serialupdi, or a lamp's updi_flash driver). EEPROM, fuses,
+        # lock bits and signatures are separate memories, never part of it.
+        out = ctx.actions.declare_file(ctx.label.name + ".bin")
+        tool = ctx.file._avr_objcopy
+        tool_files = ctx.attr._avr_gcc_files[DefaultInfo].files
+        args.add("-O", "binary")
+        for section in [".eeprom", ".fuse", ".lock", ".signature", ".user_signatures"]:
+            args.add("-R", section)
+        args.add(elf)
+        args.add(out)
     else:  # esp32 family — the board name IS the esptool chip name
         out = ctx.actions.declare_file(ctx.label.name + ".bin")
         tool = ctx.file._esptool
@@ -171,7 +184,7 @@ firmware_binary = rule(
         ),
         "board": attr.string(
             mandatory = True,
-            values = ["rp2350", "esp32c6", "esp32c3", "esp32p4", "esp32", "stm32g0", "stm32h7", "gd32e230"],
+            values = ["rp2350", "esp32c6", "esp32c3", "esp32p4", "esp32", "stm32g0", "stm32h7", "gd32e230", "attiny1616"],
             doc = "Which board to build for (drives the transition + packager).",
         ),
         "opt_mode": attr.string(
@@ -202,5 +215,11 @@ firmware_binary = rule(
             cfg = "exec",
         ),
         "_arm_gcc_files": attr.label(default = "@arm_gcc//:all", cfg = "exec"),
+        "_avr_objcopy": attr.label(
+            default = "@avr_gcc//:objcopy",
+            allow_single_file = True,
+            cfg = "exec",
+        ),
+        "_avr_gcc_files": attr.label(default = "@avr_gcc//:all", cfg = "exec"),
     },
 )
