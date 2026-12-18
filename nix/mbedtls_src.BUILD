@@ -18,6 +18,9 @@ _MBEDTLS_COPTS = [
     "-fstrict-volatile-bitfields",
     "-fno-jump-tables",
     "-fno-tree-switch-conversion",
+    # IDF builds mbedtls -Os (CONFIG_COMPILER_OPTIMIZATION_SIZE, the SDK default); this
+    # toolchain adds no -O, so without it the library compiled -O0 (~2x the flash).
+    "-Os",
     "-std=gnu17",
     "-w",
     # Enable dynamic buffers. The SDK's sdkconfig.h (on the include path via

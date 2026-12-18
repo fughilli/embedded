@@ -505,6 +505,9 @@ _C_COPTS = [
         "-fstrict-volatile-bitfields",
         "-fno-jump-tables",
         "-fno-tree-switch-conversion",
+        # platform.txt compiler.optimization_flags: Arduino builds the core -Os
+        # (the flags/ files carry no -O, and this toolchain adds none: -O0).
+        "-Os",
         "-Wno-old-style-declaration",
         "-DCHIP_HAVE_CONFIG_H",
         "-Wno-strict-prototypes",
@@ -533,6 +536,9 @@ _CXX_COPTS = [
         "-fstrict-volatile-bitfields",
         "-fno-jump-tables",
         "-fno-tree-switch-conversion",
+        # platform.txt compiler.optimization_flags: Arduino builds the core -Os
+        # (the flags/ files carry no -O, and this toolchain adds none: -O0).
+        "-Os",
         "-fexceptions",
         "-fuse-cxa-atexit",
         "-DCHIP_HAVE_CONFIG_H",
@@ -1596,6 +1602,9 @@ _C_COPTS_ESP32C3 = [
         "-fstrict-volatile-bitfields",
         "-fno-jump-tables",
         "-fno-tree-switch-conversion",
+        # platform.txt compiler.optimization_flags: Arduino builds the core -Os
+        # (the flags/ files carry no -O, and this toolchain adds none: -O0).
+        "-Os",
         "-Wno-old-style-declaration",
         "-DCHIP_HAVE_CONFIG_H",
         "-Wno-strict-prototypes",
@@ -1624,6 +1633,9 @@ _CXX_COPTS_ESP32C3 = [
         "-fstrict-volatile-bitfields",
         "-fno-jump-tables",
         "-fno-tree-switch-conversion",
+        # platform.txt compiler.optimization_flags: Arduino builds the core -Os
+        # (the flags/ files carry no -O, and this toolchain adds none: -O0).
+        "-Os",
         "-fexceptions",
         "-fuse-cxa-atexit",
         "-DCHIP_HAVE_CONFIG_H",
