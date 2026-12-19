@@ -2223,6 +2223,9 @@ _C_COPTS_ESP32P4 = [
     "-DCHIP_HAVE_CONFIG_H",
     "-Wno-strict-prototypes",
     "-w",
+    # platform.txt compiler.optimization_flags: Arduino builds the core -Os
+    # (the flags/ files carry no -O, and this toolchain adds none: -O0).
+    "-Os",
 ]
 
 _CXX_COPTS_ESP32P4 = [
@@ -2253,6 +2256,9 @@ _CXX_COPTS_ESP32P4 = [
     "-std=gnu++2a",
     "-DCHIP_HAVE_CONFIG_H",
     "-w",
+    # platform.txt compiler.optimization_flags: Arduino builds the core -Os
+    # (the flags/ files carry no -O, and this toolchain adds none: -O0).
+    "-Os",
 ]
 
 cc_library(
